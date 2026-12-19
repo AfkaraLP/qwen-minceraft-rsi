@@ -6,23 +6,9 @@ Generate, play and grade Minecraft Java environments with a tool-using language 
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    Author["Task author"] --> Builder["Builder API"]
-    Builder --> Spec["JSON environment"]
-    Library["Examples and downloads"] --> Spec
-    Spec --> Check{"Schema valid?"}
-    Check -->|No| Errors["Validation errors"]
-    Check -->|Yes| Runner["Episode runner"]
-    Model["Model endpoint"] <-->|Observations and tool calls| Runner
-    Runner <-->|Mineflayer and RCON| World["Minecraft Java + Fabric"]
-    Runner -->|Episode record| Grader["Task grader"]
-    Grader --> Trace["Trajectory and reward"]
-    Trace --> Scorer["Scoring and diagnosis"]
-    Trace --> Dashboard["Review dashboard"]
-    Scorer -->|Task summary| Dashboard
-    Dashboard -.->|Request a revision| Author
-```
+![Task creation, Minecraft episode execution, grading and dashboard review](docs/architecture.png)
+
+[Open the full-size diagram](docs/architecture.png) · [SVG source](docs/architecture.svg)
 
 The [author](src/author.ts) builds a task once. The [runner](src/run.ts) creates a fresh world for each attempt, and the [grader](src/env/runtime.ts) evaluates the task’s rules. The [scorer](src/score.ts) combines attempts so you can inspect failures and request changes in the [dashboard](src/dashboard.ts).
 
