@@ -1,4 +1,4 @@
-# Qwen-RSI
+# qwen-minceraft-rsi
 
 Generate, play and grade Minecraft Java environments with a tool-using language model. Each task is a JSON file that describes a world, a starting inventory, a goal, available tools and a grading rubric.
 
@@ -9,8 +9,8 @@ Generate, play and grade Minecraft Java environments with a tool-using language 
 Use Node.js 22.18+ and npm. The eight bundled examples and schema tests work without a GPU, a model or a running game. Run `npm run check` on Linux with Python 3 to include the TypeScript and episode watchdog checks.
 
 ```bash
-git clone https://github.com/AfkaraLP/Qwen-RSI.git
-cd Qwen-RSI
+git clone https://github.com/AfkaraLP/qwen-minceraft-rsi.git
+cd qwen-minceraft-rsi
 npm ci --ignore-scripts
 npm test
 node scripts/download.ts signal

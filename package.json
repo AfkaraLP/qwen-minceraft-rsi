@@ -1,5 +1,5 @@
 {
-  "name": "qwen-rsi",
+  "name": "qwen-minceraft-rsi",
   "private": true,
   "type": "module",
   "scripts": {
