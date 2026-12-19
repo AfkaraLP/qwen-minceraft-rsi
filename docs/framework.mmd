@@ -1,0 +1,10 @@
+flowchart TB
+  A["qwen authors an env in JS<br/>world · setup · player · grading"]:::infer --> V{"Valid?"}:::muted
+  V -- "no: did-you-mean errors" --> A
+  V -- "yes" --> S[("EnvSpec JSON")]:::task
+  S --> W["Build the world<br/>type · seed · difficulty · gamerules"]:::env
+  W --> U["Set up the site<br/>blocks · schematics · mobs · chests"]:::env
+  U --> P["Start the player<br/>spawn · kit · health · food"]:::env
+  P --> R["Agent rollout<br/>survival · web search · answer"]:::infer
+  R --> G["Grade<br/>items · mobs · blocks · farm sim · visual judge"]:::train
+  G --> L["Self-improving loop<br/>score · split · ease · review"]:::good

@@ -1,0 +1,20 @@
+flowchart TB
+  IDEA["Ideate<br/>unexhausted families"]:::infer --> GEN["Generate Env"]:::infer --> VAL{"Valid?"}:::muted
+  VAL -- "no" --> FIX["Fix<br/>env or grading"]:::infer
+  FIX --> VAL
+  VAL -- "yes" --> R1["Rollout 1"]:::env --> EARLY{"Early Check"}:::muted
+  EARLY -- "env / grader issue" --> FIX
+  EARLY -- "ok" --> SCORE["Rollouts 2–8"]:::env --> PR{"Pass<br/>Rate"}:::muted
+  PR -- "10–90 %" --> REV["Human Review"]:::task
+  PR -- "< 10 %" --> DH{"Too Hard:<br/>whose fault?"}:::muted
+  PR -- "≥ 90 %" --> DE{"Too Easy:<br/>whose fault?"}:::muted
+  DH -- "env issue · grader issue" --> FIX
+  DE -- "env issue · grader issue" --> FIX
+  DH -- "model issue" --> SPLIT["Split into Sub-Envs<br/>else Make Easier"]:::infer
+  DE -- "model issue" --> HARDER["Make Harder<br/>start · goal · task"]:::infer
+  SPLIT -- "new envs" --> VAL
+  HARDER -- "new envs" --> VAL
+  REV -- "approve" --> CAN[("Canonical Set")]:::good
+  REV -- "send back + feedback" --> FIX
+  REV -- "reject + reason" --> DROP["Discard"]:::bad
+  CAN -. "coverage stats" .-> IDEA

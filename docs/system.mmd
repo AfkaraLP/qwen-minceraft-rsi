@@ -1,0 +1,14 @@
+flowchart TB
+  CAN[("Canonical<br/>Task Set")]:::task
+  subgraph ENV["Env Service"]
+    direction LR
+    API["Env API<br/>reset · step"]:::env --> BOT["JS Sandbox<br/>+ Mineflayer Bot"]:::env
+    BOT --> MC[("26.1 Server Pool")]:::env --> VER["Verifier<br/>reads server via RCON"]:::env
+  end
+  S["SGLang<br/>Policy Sampling"]:::infer
+  UPD["SkyRL<br/>GRPO Update"]:::train
+
+  CAN -- "TaskSpec + RewardSpec" --> API
+  S <-- "code ⇄ output" --> API
+  VER -- "trajectories + reward" --> UPD
+  UPD -- "weight sync" --> S

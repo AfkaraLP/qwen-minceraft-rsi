@@ -1,0 +1,10 @@
+flowchart LR
+  M["Model"]:::infer -- "js" --> RC["run_code"]:::env
+  RC --> SEE["Perceive<br/>raycast from the eye<br/>seen blocks, visible mobs"]:::env
+  RC --> ACT["Act<br/>goTo · dig · place · craft<br/>smelt · attack · eat"]:::env
+  RC --> KNOW["Recipe Book<br/>works like the real game"]:::env
+  SEE --> OUT["Printed Output<br/>+ Status Line"]:::muted
+  ACT --> OUT
+  KNOW --> OUT
+  OUT -- "next turn" --> M
+  RC -. "no access" .-> HID["Hidden<br/>raw world · seed<br/>mobs behind walls · /commands"]:::bad

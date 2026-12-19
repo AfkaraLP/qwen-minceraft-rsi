@@ -6,11 +6,37 @@ Generate, play and grade Minecraft Java environments with a tool-using language 
 
 ## Architecture
 
-![Task creation, Minecraft episode execution, grading and dashboard review](docs/architecture.png)
+[System overview](docs/system.png) · [Code-mode harness](docs/harness.png) · [Environment framework](docs/framework.png) · [Diagram sources](docs/)
 
-[Open the full-size diagram](docs/architecture.png) · [SVG source](docs/architecture.svg)
+### Self-improving environment loop
 
-The [author](src/author.ts) builds a task once. The [runner](src/run.ts) creates a fresh world for each attempt, and the [grader](src/env/runtime.ts) evaluates the task’s rules. The [scorer](src/score.ts) combines attempts so you can inspect failures and request changes in the [dashboard](src/dashboard.ts).
+The [author](src/author.ts) proposes tasks from underrepresented families. The [scorer](src/score.ts) checks the first rollout for setup or grading errors before spending the rest of the rollout budget. If the task works, the pass rate determines what happens next.
+
+[![Original self-improving environment loop with validation, early diagnosis, difficulty adjustment and human review](docs/architecture.png)](docs/architecture.png)
+
+[Full-size loop](docs/architecture.png) · [Mermaid source](docs/architecture.mmd)
+
+A low pass rate can mean a broken grader or a task that's too difficult. The loop sends broken tasks back for repair, splits or eases difficult tasks, and makes easy tasks harder. Reviewers can approve, reject or send a task back with feedback. New variants go through validation again.
+
+<details>
+<summary>Environment framework · from authoring to grading</summary>
+
+![Environment framework showing schema validation, world setup, agent rollout and grading](docs/framework.png)
+
+[Mermaid source](docs/framework.mmd)
+
+</details>
+
+<details>
+<summary>Code-mode harness · what the agent can see and do</summary>
+
+![Code-mode harness with perception, actions, recipe access and hidden world state](docs/harness.png)
+
+[Mermaid source](docs/harness.mmd)
+
+</details>
+
+The [original system overview](docs/system.png) sketches the wider design, including an external trainer. The generator and runner work independently of that trainer.
 
 ## Explore the tasks first
 
