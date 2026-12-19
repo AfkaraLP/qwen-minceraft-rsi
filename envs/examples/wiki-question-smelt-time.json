@@ -1,0 +1,70 @@
+{
+  "schema": 2,
+  "id": "wiki-question-smelt-time",
+  "family": "web_search",
+  "goal": "Your inventory holds three full stacks of raw iron ore, waiting next to the blast furnace at your camp. According to the Minecraft wiki, how long will that blast furnace need, in total, to smelt every raw iron item in your inventory? Answer with the total number of seconds.",
+  "world": {
+    "type": "flat",
+    "seed": "1",
+    "dimension": "overworld",
+    "difficulty": "normal",
+    "time": "day",
+    "weather": "clear",
+    "gamerules": {},
+    "origin": "spawn"
+  },
+  "setup": [
+    {
+      "op": "setblock",
+      "at": [
+        3,
+        0,
+        0
+      ],
+      "block": "blast_furnace"
+    }
+  ],
+  "player": {
+    "spawn": "origin",
+    "gamemode": "survival",
+    "inventory": [
+      {
+        "item": "raw_iron",
+        "count": 192
+      }
+    ],
+    "health": 20,
+    "food": 20
+  },
+  "agent": {
+    "tools": [
+      "web_search",
+      "answer"
+    ],
+    "budgetTokens": 32000,
+    "turnCap": 6000
+  },
+  "grading": {
+    "terms": [
+      {
+        "kind": "answer",
+        "match": "960",
+        "mode": "number",
+        "weight": 1
+      },
+      {
+        "kind": "answer",
+        "match": "19200",
+        "mode": "number",
+        "weight": 0.4
+      }
+    ],
+    "combine": "max",
+    "healthMultiplier": true
+  },
+  "provenance": {
+    "source": "generated",
+    "author": "qwen4/revise",
+    "review": "approved"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "mcenv-determinism",
+  "version": "0.1.0",
+  "name": "minecraft-env determinism",
+  "description": "Seeds the server's randomness (MCENV_RNG_SEED) so every rollout of a task sees the same mob spawns.",
+  "environment": "*",
+  "mixins": ["mcenv.mixins.json"],
+  "depends": { "fabricloader": "*", "minecraft": "26.1" }
+}

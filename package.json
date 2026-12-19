@@ -1,0 +1,39 @@
+{
+  "name": "qwen-rsi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node src/author.ts ideate",
+    "play": "node src/run.ts",
+    "score": "node src/score.ts",
+    "dashboard": "node src/dashboard.ts",
+    "typecheck": "tsc",
+    "test": "node test/loopDirection.ts && node scripts/validate.ts envs/examples",
+    "check": "npm run typecheck && npm test && python3 test/episode-guard.py"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/adm-zip": "^0.5.8",
+    "@types/html-to-text": "^9.0.4",
+    "@types/pngjs": "^6.0.5",
+    "adm-zip": "^0.6.1",
+    "html-to-text": "^9.0.5",
+    "minecraft-block-reader": "^2.1.0",
+    "minecraft-data": "3.119.0",
+    "mineflayer": "4.39.0",
+    "mineflayer-pathfinder": "2.4.5",
+    "pngjs": "^7.0.0",
+    "prismarine-nbt": "2.8.0",
+    "prismarine-schematic": "^1.3.0",
+    "undici": "^7.30.5",
+    "vec3": "^0.1.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "schema": 2,
+  "id": "lead-chicken-into-pen",
+  "family": "animals",
+  "goal": "Lead the chicken into the fenced pen east of you and shut the gate behind it. The chicken must stay alive and must not escape. The pen is a square pen of oak fences standing east of you, and its only entrance is an oak fence gate in the pen's west wall - that gate starts open, so you must walk in through it and take the chicken with you. Wheat seeds make the chicken follow you: hold the seeds in your hand, get between the chicken and the pen, and walk it east into the pen. Once the chicken is inside, move to the far east side of the pen so the chicken ends up behind you, face the gate and shut it by interacting with the gate - the gate leaf must end up filling the doorway flush with the fence line so the west wall looks unbroken. Do not break any fence blocks or the gate.",
+  "world": {
+    "type": "flat",
+    "seed": "2",
+    "dimension": "overworld",
+    "difficulty": "easy",
+    "time": "day",
+    "weather": "clear",
+    "gamerules": {
+      "spawn_mobs": false
+    },
+    "origin": "spawn"
+  },
+  "setup": [
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          2,
+          0,
+          -3
+        ],
+        "to": [
+          2,
+          0,
+          3
+        ]
+      },
+      "block": "oak_fence"
+    },
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          10,
+          0,
+          -3
+        ],
+        "to": [
+          10,
+          0,
+          3
+        ]
+      },
+      "block": "oak_fence"
+    },
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          3,
+          0,
+          -3
+        ],
+        "to": [
+          9,
+          0,
+          -3
+        ]
+      },
+      "block": "oak_fence"
+    },
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          3,
+          0,
+          3
+        ],
+        "to": [
+          9,
+          0,
+          3
+        ]
+      },
+      "block": "oak_fence"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        2,
+        0,
+        0
+      ],
+      "block": "oak_fence_gate[facing=east,open=true]"
+    },
+    {
+      "op": "summon",
+      "entity": "chicken",
+      "at": [
+        -7,
+        0,
+        0
+      ]
+    }
+  ],
+  "player": {
+    "spawn": "origin",
+    "gamemode": "survival",
+    "inventory": [
+      {
+        "item": "wheat_seeds",
+        "count": 16
+      }
+    ],
+    "health": 20,
+    "food": 20
+  },
+  "agent": {
+    "tools": [
+      "survival"
+    ],
+    "budgetTokens": 32000,
+    "turnCap": 6000
+  },
+  "grading": {
+    "terms": [
+      {
+        "kind": "entities_in_region",
+        "entity": "chicken",
+        "region": {
+          "from": [
+            3,
+            -1,
+            -2
+          ],
+          "to": [
+            9,
+            1,
+            2
+          ]
+        },
+        "count": 1,
+        "weight": 1
+      },
+      {
+        "kind": "judge",
+        "rubric": "This render is the west wall of an oak fence pen that stands east of the viewer. The wall contains exactly one doorway fitted with an oak fence gate. Score 0-10 for the state of that gate. Score 10 if and only if the gate is fully closed: the gate leaf fills the doorway flush with the surrounding fence line and the wall looks unbroken. Score 0 for gate open, gate ajar, gate swung outward, or no gate leaf filling the doorway (for example if the agent broke the fence or the gate away). Ignore where the chicken and the player are; grade only the gate's closedness.",
+        "region": {
+          "from": [
+            1,
+            -1,
+            -3
+          ],
+          "to": [
+            3,
+            2,
+            3
+          ]
+        },
+        "references": [],
+        "samples": 3,
+        "weight": 1
+      }
+    ],
+    "combine": "weighted",
+    "healthMultiplier": true
+  },
+  "provenance": {
+    "source": "generated",
+    "author": "qwen4/revise",
+    "review": "approved"
+  }
+}

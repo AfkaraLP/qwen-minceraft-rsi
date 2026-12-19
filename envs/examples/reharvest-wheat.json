@@ -1,0 +1,120 @@
+{
+  "schema": 2,
+  "id": "reharvest-wheat",
+  "family": "farming",
+  "goal": "Harvest all 25 plots of ripe wheat next to the chest, replant every plot with wheat seeds, and put all 25 wheat in the chest.",
+  "world": {
+    "type": "flat",
+    "seed": "12",
+    "dimension": "overworld",
+    "difficulty": "normal",
+    "time": "day",
+    "weather": "clear",
+    "gamerules": {
+      "random_tick_speed": 0
+    },
+    "origin": "spawn"
+  },
+  "setup": [
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          0,
+          -1,
+          0
+        ],
+        "to": [
+          4,
+          -1,
+          4
+        ]
+      },
+      "block": "farmland[moisture=7]"
+    },
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          0,
+          0,
+          0
+        ],
+        "to": [
+          4,
+          0,
+          4
+        ]
+      },
+      "block": "wheat[age=7]"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -1,
+        0,
+        2
+      ],
+      "block": "chest"
+    }
+  ],
+  "player": {
+    "spawn": [
+      -1,
+      0,
+      0
+    ],
+    "gamemode": "survival",
+    "inventory": [],
+    "health": 20,
+    "food": 20
+  },
+  "agent": {
+    "tools": [
+      "survival"
+    ],
+    "budgetTokens": 32000,
+    "turnCap": 6000
+  },
+  "grading": {
+    "terms": [
+      {
+        "kind": "chest_delta",
+        "item": "wheat",
+        "chest": [
+          -1,
+          0,
+          2
+        ],
+        "target": 25,
+        "weight": 1
+      },
+      {
+        "kind": "judge",
+        "rubric": "Every one of the 25 farmland plots shows a young green wheat crop planted in it: no plot is bare soil, and no plot still has golden ripe wheat standing (everything was harvested and replanted).",
+        "region": {
+          "from": [
+            0,
+            -2,
+            -1
+          ],
+          "to": [
+            4,
+            2,
+            5
+          ]
+        },
+        "references": [],
+        "samples": 3,
+        "weight": 0.5
+      }
+    ],
+    "combine": "weighted",
+    "healthMultiplier": true
+  },
+  "provenance": {
+    "source": "generated",
+    "author": "qwen4/revise",
+    "review": "too_hard"
+  }
+}

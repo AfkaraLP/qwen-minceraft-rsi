@@ -1,0 +1,192 @@
+{
+  "schema": 2,
+  "id": "build-a-nice-house",
+  "family": "build_looks",
+  "goal": "Build a small house inside the area marked by four gold blocks at ground level. The gold blocks mark the four corners of the build area, so the house footprint must fit between them (at most 15x15 exterior). Requirements: walls rising from ground level up to about 5 blocks, enclosing an interior at least 5x5; an oak door as the entrance in one wall; a visible roof covering the whole house; and at least one glass window on an outer wall.",
+  "world": {
+    "type": "flat",
+    "seed": "7",
+    "dimension": "overworld",
+    "difficulty": "normal",
+    "time": "day",
+    "weather": "clear",
+    "gamerules": {
+      "spawn_mobs": false,
+      "random_tick_speed": 3
+    },
+    "origin": "spawn"
+  },
+  "setup": [
+    {
+      "op": "setblock",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "block": "gold_block"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        15,
+        0,
+        0
+      ],
+      "block": "gold_block"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        0,
+        0,
+        15
+      ],
+      "block": "gold_block"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        15,
+        0,
+        15
+      ],
+      "block": "gold_block"
+    }
+  ],
+  "player": {
+    "spawn": [
+      7,
+      0,
+      -3
+    ],
+    "gamemode": "creative",
+    "inventory": [
+      {
+        "item": "oak_planks",
+        "count": 128
+      },
+      {
+        "item": "oak_log",
+        "count": 16
+      },
+      {
+        "item": "oak_stairs",
+        "count": 48
+      },
+      {
+        "item": "glass",
+        "count": 24
+      },
+      {
+        "item": "oak_door",
+        "count": 2
+      },
+      {
+        "item": "cobblestone",
+        "count": 24
+      },
+      {
+        "item": "torch",
+        "count": 8
+      },
+      {
+        "item": "stone_bricks",
+        "count": 32
+      }
+    ],
+    "health": 20,
+    "food": 20
+  },
+  "agent": {
+    "tools": [
+      "survival"
+    ],
+    "budgetTokens": 32000,
+    "turnCap": 6000
+  },
+  "grading": {
+    "terms": [
+      {
+        "kind": "blocks_in_region",
+        "region": {
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            15,
+            6,
+            15
+          ]
+        },
+        "block": "oak_planks",
+        "count": 80,
+        "weight": 1
+      },
+      {
+        "kind": "blocks_in_region",
+        "region": {
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            15,
+            6,
+            15
+          ]
+        },
+        "block": "oak_door",
+        "count": 1,
+        "weight": 0.3
+      },
+      {
+        "kind": "blocks_in_region",
+        "region": {
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            15,
+            6,
+            15
+          ]
+        },
+        "block": "glass",
+        "count": 3,
+        "weight": 0.3
+      },
+      {
+        "kind": "judge",
+        "rubric": "Score the build 0-10. A proper small house needs: walls enclosing an interior at least 5x5, built inside the area marked by the four gold corner blocks; an oak door as a visible entrance; a visible roof (pitched, gable, or flat) covering all walls; at least one window made of glass on an outer wall; sensible proportions for a 5x5 minimum interior; and a coherent material palette with some detailing (corner posts, cobblestone base/foundation, path, lighting). An empty plot with just the four gold markers scores 0. A plain featureless box with no windows or door scores at most 3. A house with a good roof, windows on at least two sides, a clear door, and detailing scores 7 or higher.",
+        "region": {
+          "from": [
+            0,
+            0,
+            0
+          ],
+          "to": [
+            15,
+            8,
+            15
+          ]
+        },
+        "references": [],
+        "samples": 3,
+        "weight": 0.6
+      }
+    ],
+    "combine": "weighted",
+    "healthMultiplier": true
+  },
+  "provenance": {
+    "source": "generated",
+    "author": "qwen4/fix",
+    "review": "approved"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "mcenv.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["RandomSupportMixin", "LevelMixin", "NaturalSpawnerMixin", "DedicatedServerMixin", "EntityManagerMixin", "ServerChunkCacheMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

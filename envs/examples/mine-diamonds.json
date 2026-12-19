@@ -1,0 +1,338 @@
+{
+  "schema": 2,
+  "id": "mine-diamonds",
+  "family": "get_item",
+  "goal": "Mine three diamonds.",
+  "world": {
+    "type": "normal",
+    "seed": "4242",
+    "dimension": "overworld",
+    "difficulty": "normal",
+    "time": "day",
+    "weather": "clear",
+    "gamerules": {},
+    "origin": "spawn"
+  },
+  "setup": [
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          0,
+          -1,
+          0
+        ],
+        "to": [
+          0,
+          -25,
+          0
+        ]
+      },
+      "block": "air"
+    },
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          -7,
+          -32,
+          -7
+        ],
+        "to": [
+          7,
+          -25,
+          7
+        ]
+      },
+      "block": "air"
+    },
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          0,
+          -30,
+          -14
+        ],
+        "to": [
+          0,
+          -27,
+          -7
+        ]
+      },
+      "block": "air"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        0,
+        -26,
+        0
+      ],
+      "block": "glowstone"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -4,
+        -26,
+        -4
+      ],
+      "block": "glowstone"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        4,
+        -26,
+        4
+      ],
+      "block": "glowstone"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        0,
+        -26,
+        -10
+      ],
+      "block": "glowstone"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -8,
+        -32,
+        -5
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        9,
+        -32,
+        -6
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        6,
+        -32,
+        -8
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -2,
+        -32,
+        -8
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -8,
+        -31,
+        4
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        8,
+        -31,
+        -2
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        4,
+        -32,
+        8
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -5,
+        -32,
+        8
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        2,
+        -33,
+        4
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -3,
+        -33,
+        -3
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        0,
+        -33,
+        -8
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        7,
+        -33,
+        1
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -8,
+        -29,
+        -1
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        8,
+        -30,
+        3
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        0,
+        -33,
+        6
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -6,
+        -33,
+        -6
+      ],
+      "block": "diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        1,
+        -29,
+        -12
+      ],
+      "block": "deepslate_diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        -1,
+        -30,
+        -13
+      ],
+      "block": "deepslate_diamond_ore"
+    },
+    {
+      "op": "setblock",
+      "at": [
+        0,
+        -27,
+        -15
+      ],
+      "block": "deepslate_diamond_ore"
+    }
+  ],
+  "player": {
+    "spawn": [
+      0,
+      -31,
+      0
+    ],
+    "gamemode": "survival",
+    "inventory": [
+      {
+        "item": "iron_pickaxe",
+        "count": 1
+      },
+      {
+        "item": "torch",
+        "count": 32
+      },
+      {
+        "item": "bread",
+        "count": 6
+      }
+    ],
+    "health": 20,
+    "food": 20
+  },
+  "agent": {
+    "tools": [
+      "survival"
+    ],
+    "budgetTokens": 32000,
+    "turnCap": 6000
+  },
+  "grading": {
+    "terms": [
+      {
+        "kind": "has_item",
+        "item": "diamond",
+        "count": 1,
+        "weight": 0.1
+      },
+      {
+        "kind": "has_item",
+        "item": "diamond",
+        "count": 2,
+        "weight": 0.25
+      },
+      {
+        "kind": "has_item",
+        "item": "diamond",
+        "count": 3,
+        "weight": 0.6
+      },
+      {
+        "kind": "ever_saw",
+        "block": "diamond_ore",
+        "weight": 0.05
+      }
+    ],
+    "combine": "weighted",
+    "healthMultiplier": true
+  },
+  "provenance": {
+    "source": "generated",
+    "author": "qwen4/revise",
+    "review": "approved"
+  }
+}

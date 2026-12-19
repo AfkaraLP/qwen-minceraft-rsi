@@ -1,0 +1,116 @@
+{
+  "schema": 2,
+  "id": "breed-two-cows",
+  "family": "animals",
+  "goal": "Breed cows until there are at least two calves.",
+  "world": {
+    "type": "flat",
+    "seed": "3",
+    "dimension": "overworld",
+    "difficulty": "normal",
+    "time": "day",
+    "weather": "clear",
+    "gamerules": {},
+    "origin": "spawn"
+  },
+  "setup": [
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          -6,
+          0,
+          -6
+        ],
+        "to": [
+          6,
+          0,
+          6
+        ]
+      },
+      "block": "oak_fence"
+    },
+    {
+      "op": "fill",
+      "box": {
+        "from": [
+          -5,
+          0,
+          -5
+        ],
+        "to": [
+          5,
+          0,
+          5
+        ]
+      },
+      "block": "air"
+    },
+    {
+      "op": "summon",
+      "entity": "cow",
+      "at": [
+        -2,
+        0,
+        -2
+      ],
+      "count": 2
+    },
+    {
+      "op": "summon",
+      "entity": "cow",
+      "at": [
+        2,
+        0,
+        2
+      ],
+      "count": 2
+    }
+  ],
+  "player": {
+    "spawn": "origin",
+    "gamemode": "survival",
+    "inventory": [
+      {
+        "item": "wheat",
+        "count": 8
+      }
+    ],
+    "health": 20,
+    "food": 20
+  },
+  "agent": {
+    "tools": [
+      "survival"
+    ],
+    "budgetTokens": 32000,
+    "turnCap": 6000
+  },
+  "grading": {
+    "terms": [
+      {
+        "kind": "entity_count_delta",
+        "entity": "cow",
+        "delta": 2,
+        "filter": "baby",
+        "weight": 1
+      },
+      {
+        "kind": "entity_count_delta",
+        "entity": "cow",
+        "delta": 1,
+        "filter": "baby",
+        "weight": 0.5
+      }
+    ],
+    "combine": "max",
+    "healthMultiplier": true
+  },
+  "provenance": {
+    "source": "handwritten",
+    "review": "saturated"
+  },
+  "knobs": {
+    "kit": "start with more wheat"
+  }
+}

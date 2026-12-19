@@ -1,0 +1,17 @@
+node_modules/
+server/
+assets/
+runs/
+maps/
+mod/build/
+envs/generated/
+envs/scores/
+envs/*.jsonl
+envs/rejected.json
+.env*
+env.sh
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+downloads/
