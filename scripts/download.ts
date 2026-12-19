@@ -2,8 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { validateEnv } from "../src/env/spec.ts";
 
 const [split = "signal", file] = process.argv.slice(2);
-if (!["signal", "clean6", "approved", "catalog"].includes(split)) {
-  throw new Error("Choose signal, clean6, approved or catalog");
+if (!["signal", "clean6", "hard6", "approved", "catalog"].includes(split)) {
+  throw new Error("Choose signal, clean6, hard6, approved or catalog");
 }
 async function download() {
   const url = "https://huggingface.co/datasets/AfkaraLP/Qwen-RSI-Minecraft/resolve/main/" + split + ".jsonl";
